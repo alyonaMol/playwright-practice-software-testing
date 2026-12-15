@@ -1,7 +1,6 @@
-import { test, expect } from '../../../fixtures/page-factory';
+import { test, expect } from "../../../fixtures/page-factory";
 
 test.describe("Header Navigation & Visibility", () => {
-
   test.beforeEach(async ({ homePage }) => {
     await homePage.open();
   });
@@ -41,7 +40,10 @@ test.describe("Header Navigation & Visibility", () => {
   ];
 
   for (const { code, expectedUrl } of categories) {
-    test(`should open Categories menu and navigate to category: ${code}`, async ({ homePage, page }) => {
+    test(`should open Categories menu and navigate to category: ${code}`, async ({
+      homePage,
+      page,
+    }) => {
       await homePage.header.openCategoriesMenu();
       await homePage.header.selectCategory(code);
       await expect(page).toHaveURL(expectedUrl);
@@ -62,12 +64,14 @@ test.describe("Header Navigation & Visibility", () => {
   ];
 
   for (const { code, expectedText } of languages) {
-    test(`should change UI language to [${code.toUpperCase()}]`, async ({ homePage }) => {
+    test(`should change UI language to [${code.toUpperCase()}]`, async ({
+      homePage,
+    }) => {
       await homePage.header.selectLanguage(code);
 
-      // Перевіряємо текст кнопки Sign In для обраної мови
-      await expect(homePage.header.signInLink).toHaveText(expectedText, { timeout: 10000 });
+      await expect(homePage.header.signInLink).toHaveText(expectedText, {
+        timeout: 10000,
+      });
     });
   }
-
 });

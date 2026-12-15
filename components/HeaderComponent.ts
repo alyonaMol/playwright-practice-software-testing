@@ -67,19 +67,18 @@ export class HeaderComponent extends BaseComponent {
   async selectLanguage(language: string): Promise<void> {
     await this.languageButton.waitFor({ state: 'visible' });
 
-    // Відкриваємо дропдаун, якщо він ще не відкритий
     const isExpanded = await this.languageButton.getAttribute('aria-expanded');
+
     if (isExpanded !== 'true') {
       await this.languageButton.click();
       await expect(this.languageButton).toHaveAttribute('aria-expanded', 'true');
     }
 
-    // Отримуємо елемент обраної мови
     const langOption = this.page.getByTestId(`lang-${language}`);
     await langOption.waitFor({ state: 'visible', timeout: 5000 });
 
-    // Клік з force: true долає анімації Bootstrap у CI
     await langOption.click();
+
     await expect(this.languageButton).toHaveAttribute('aria-expanded', 'false');
     await expect(this.languageButton).toContainText(language.toUpperCase());
   }

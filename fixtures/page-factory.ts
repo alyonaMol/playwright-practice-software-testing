@@ -1,9 +1,9 @@
-import { test as base } from '@playwright/test';
-import { HomePage } from '../pages/HomePage';
-import { LoginPage } from '../pages/LoginPage';
-import { RegisterPage } from '../pages/RegisterPage';
-import { AccountPage } from '../pages/AccountPage';
-import { HeaderComponent } from '../components/HeaderComponent';
+import { test as base } from "@playwright/test";
+import { HomePage } from "../pages/HomePage";
+import { LoginPage } from "../pages/LoginPage";
+import { RegisterPage } from "../pages/RegisterPage";
+import { AccountPage } from "../pages/AccountPage";
+import { HeaderComponent } from "../components/HeaderComponent";
 
 // Описуємо типи наших сторінок
 type MyFixtures = {
@@ -23,7 +23,7 @@ export const test = base.extend<MyFixtures>({
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
   },
-    registerPage: async ({ page }, use) => {
+  registerPage: async ({ page }, use) => {
     await use(new RegisterPage(page));
   },
   accountPage: async ({ page }, use) => {
@@ -34,4 +34,4 @@ export const test = base.extend<MyFixtures>({
   },
 });
 
-export { expect } from '@playwright/test';
+export { expect } from "@playwright/test";

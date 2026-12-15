@@ -1,11 +1,9 @@
-import { Locator, Page } from '@playwright/test';
+import { Page } from '@playwright/test';
 
 export abstract class BaseComponent {
-    protected readonly page: Page;
+  protected readonly page: Page;
 
-
-    constructor(page: Page, root?: Locator) {
-        this.page = page;
-       
-    }
+  constructor(page: Page) {
+    this.page = page;
+  }
 }

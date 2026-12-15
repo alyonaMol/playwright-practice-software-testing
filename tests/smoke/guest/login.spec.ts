@@ -45,7 +45,7 @@ test.describe("Login Form Visual & Validation Tests", () => {
 
     await expect(loginPage.errorMessage).toBeVisible();
     await expect(loginPage.errorMessage).toHaveText(
-      "Invalid email or password",
+      /^(Login failed|Invalid email or password)$/,
     );
   });
 

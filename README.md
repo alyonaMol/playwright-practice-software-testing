@@ -1,65 +1,124 @@
-# Playwright Practice Software Testing
+Playwright Practice Software Testing
 
-An automated testing framework for the **Toolshop** educational platform, built from scratch using **Playwright** and **TypeScript**. This project demonstrates the implementation of test automation best practices, architectural design patterns, and CI/CD integration.
+A test automation framework for the Practice Software Testing application, built with Playwright and TypeScript.
 
----
+The project demonstrates practical automation skills, including Page Object Model, custom fixtures, data-driven testing, reusable test data, and CI/CD integration.
 
-## 📌 Project Overview & Objectives
+🛠️ Tech Stack
 
-**Practice Software Testing (Toolshop)** is a fully functional, modern e-commerce platform (an online tool store) specifically designed to showcase and practice complex real-world testing scenarios.
+Language: TypeScript
 
-**The primary goals of this project are:**
+Framework: Playwright Test
 
-- To gain hands-on experience with production-like business workflows (End-to-End, integration testing).
-- To build a stable, scalable, and maintainable test automation framework from scratch.
-- To implement a **hybrid testing approach** (combining UI and API interactions) to drastically optimize test execution time.
-- To demonstrate proficiency in a modern automation tech stack for a QA Automation Engineer role.
+Test Data: Faker.js
 
----
+Architecture: Page Object Model (POM), Custom Fixtures
 
-## 💻 Tech Stack
+Test Types: Unit Testing, UI Testing, Smoke Testing
 
-- **Core Framework:** Playwright (Latest version)
-- **Language:** TypeScript
-- **Design Patterns:** Page Object Model (POM), Custom Fixtures (Page Factory)
-- **CI/CD:** GitHub Actions (Automated test execution on every push or pull request)
-- **Reporting:** Playwright HTML Report / Allure Report
-- **AI Tooling:** ChatGPT / GitHub Copilot (Leveraged for static code analysis, locator optimization, and realistic test data generation)
+CI/CD: GitHub Actions
 
----
+Reporting: Playwright HTML Report
 
-## 🌐 System Under Test (SUT)
+Code Quality: Prettier
 
-- **Target Application (UI):** [https://practicesoftwaretesting.com/](https://practicesoftwaretesting.com/)
-- **API Documentation:** Available directly via the platform's endpoints (Swagger/API contracts for managing users, carts, and checkout processes).
+🏗️ Framework Architecture
 
----
+The framework follows a modular structure:
 
-## 📂 Project Structure
+Pages: Page Object classes for application pages.
 
-The framework follows a modular architecture to ensure clean separation of concerns and high maintainability:
+Components: Reusable UI components.
 
-```text
-playwright-toolshop-framework/
-├── .github/
-│   └── workflows/
-│       └── playwright.yml       # CI/CD pipeline configuration (GitHub Actions)
-├── src/
-│   ├── pages/                   # Page Object Model (POM) classes
-│   │   ├── base.page.ts         # Base page containing shared methods and assertions
-│   │   ├── home.page.ts         # Homepage, filters, and product catalog
-│   │   ├── login.page.ts        # Authentication and registration page
-│   │   └── checkout.page.ts     # Shopping cart and checkout workflows
-│   ├── fixtures/                # Custom Playwright fixtures for Page Factory
-│   │   └── page-factory.ts
-│   └── data/                    # Static test artifacts and environment data
-│       └── test-data.json
-├── tests/                       # Test suites (Specs)
-│   ├── auth.spec.ts             # Sign-in and registration scenarios
-│   ├── shopping-cart.spec.ts    # E2E shopping cart and checkout flows
-│   └── api/                     # Pure API or backend integration tests
-│       └── api-products.spec.ts
-├── playwright.config.ts         # Global framework configurations (parallelization, viewports, browsers)
-├── package.json                 # Project dependencies and custom npm scripts
-└── README.md                    # Project documentation
-```
+Fixtures: Custom fixtures for page object initialization.
+
+Tests: Separate suites for unit, guest UI, and authenticated UI testing.
+
+Utils: Reusable functions for validation, user generation, and test data handling.
+
+Types: TypeScript interfaces and types.
+
+🧪 Test Coverage
+
+69 discovered test cases across 10 test files.
+
+Test Suite
+
+Tests
+
+Coverage
+
+Unit Tests
+
+30
+
+Validation, user utilities, async operations
+
+Guest UI Tests
+
+33
+
+Authentication, navigation, login, registration
+
+Authenticated UI Tests
+
+5
+
+Account overview and navigation
+
+Setup
+
+1
+
+Test user registration and authentication
+
+🚀 Getting Started
+
+Installation
+
+git clone https://github.com/alyonaMol/playwright-practice-software-testing.git
+
+cd playwright-practice-software-testing
+
+npm install
+
+npx playwright install
+
+Run Tests
+
+# Run all tests
+npm test
+
+# Run unit tests
+npx playwright test --project=unit-tests
+
+# Run guest UI tests
+npx playwright test --project=guest-tests
+
+# Run authenticated UI tests
+npx playwright test --project=authenticated-tests
+
+Reports and Debugging
+
+# Open HTML report
+npm run report
+
+# Run in UI mode
+npm run test:ui
+
+# Run in debug mode
+npm run test:debug
+
+⚙️ CI/CD
+
+GitHub Actions runs automated tests on pushes and pull requests targeting main or master.
+
+The pipeline includes two independent jobs:
+
+Unit Tests
+
+Guest UI Tests
+
+Test reports and diagnostic artifacts are uploaded when a job fails.
+
+Note: API-dependent registration tests and non-English language tests are temporarily excluded from the CI guest test job due to external environment restrictions. Authenticated UI tests are configured but are not yet included in CI.

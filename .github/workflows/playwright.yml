@@ -38,7 +38,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Upload Unit Test Results
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: unit-test-results
@@ -80,7 +80,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Upload Guest UI Test Results
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: guest-ui-test-results

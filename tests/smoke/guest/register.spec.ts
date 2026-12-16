@@ -7,19 +7,20 @@ test.describe("Register Form Validation & E2E Tests", () => {
   });
 
   // 1. Позитивний кейс успішної реєстрації
-  test("should register a new user successfully with valid data @requires-api", async ({
-    registerPage,
-    page,
-  }) => {
-    const newUser = UserGenerator.generateUser();
+  test(
+    "should register a new user successfully with valid data",
+    { tag: "@requires-api" },
+    async ({ registerPage, page }) => {
+      const newUser = UserGenerator.generateUser();
 
-    // Викликаємо мок перед заповненням форми
-    //await registerPage.mockAddressLookup(newUser);
+      // Викликаємо мок перед заповненням форми
+      //await registerPage.mockAddressLookup(newUser);
 
-    await registerPage.registerUser(newUser);
+      await registerPage.registerUser(newUser);
 
-    await expect(page).toHaveURL(/.*\/auth\/login/);
-  });
+      await expect(page).toHaveURL(/.*\/auth\/login/);
+    },
+  );
 
   // 2. Валідація обов'язкових полів при спробі відправки порожньої форми
   test("should display validation errors when submitting empty form ", async ({
@@ -69,24 +70,26 @@ test.describe("Register Form Validation & E2E Tests", () => {
   });
 
   // 2. Негативний: Неповнолітній користувач < 18 років (блок registerError)
-  test("should display error when customer is under 18 years old @requires-api", async ({
-    registerPage,
-  }) => {
-    const user = UserGenerator.generateUser();
+  test(
+    "should display error when customer is under 18 years old",
+    { tag: "@requires-api" },
+    async ({ registerPage }) => {
+      const user = UserGenerator.generateUser();
 
-    // Динамічно розраховуємо дату для 17-річного користувача
-    const today = new Date();
-    const underageYear = today.getFullYear() - 17;
-    user.dob = `${underageYear}-01-01`;
+      // Динамічно розраховуємо дату для 17-річного користувача
+      const today = new Date();
+      const underageYear = today.getFullYear() - 17;
+      user.dob = `${underageYear}-01-01`;
 
-    await registerPage.fillRegistrationForm(user);
-    await registerPage.registerButton.click();
+      await registerPage.fillRegistrationForm(user);
+      await registerPage.registerButton.click();
 
-    await expect(registerPage.registerError).toBeVisible();
-    await expect(registerPage.registerError).toContainText(
-      "Customer must be 18 years old.",
-    );
-  });
+      await expect(registerPage.registerError).toBeVisible();
+      await expect(registerPage.registerError).toContainText(
+        "Customer must be 18 years old.",
+      );
+    },
+  );
 
   // 9. Негативний: Відсутній обов'язковий номер телефону
   test("should show error when phone number is missing", async ({

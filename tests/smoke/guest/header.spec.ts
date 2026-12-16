@@ -64,14 +64,18 @@ test.describe("Header Navigation & Visibility", () => {
   ];
 
   for (const { code, expectedText } of languages) {
-    test(`should change UI language to [${code.toUpperCase()}]`, async ({
-      homePage,
-    }) => {
-      await homePage.header.selectLanguage(code);
+    const testDetails = code === "en" ? {} : { tag: "@requires-localization" };
 
-      await expect(homePage.header.signInLink).toHaveText(expectedText, {
-        timeout: 10000,
-      });
-    });
+    test(
+      `should change UI language to [${code.toUpperCase()}]`,
+      testDetails,
+      async ({ homePage }) => {
+        await homePage.header.selectLanguage(code);
+
+        await expect(homePage.header.signInLink).toHaveText(expectedText, {
+          timeout: 10000,
+        });
+      },
+    );
   }
 });

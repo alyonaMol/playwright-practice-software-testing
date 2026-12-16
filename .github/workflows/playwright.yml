@@ -68,7 +68,7 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Run Guest UI Tests
-        run: npx playwright test --project=guest-tests --grep-invert "@requires-api|should change UI language to \\[(DE|EL|ES|FR|NL|TR)\\]"
+        run: npx playwright test --project=guest-tests --grep-invert "@requires-api|@requires-localization"
 
       - name: Upload Guest UI Test Report
         if: always()

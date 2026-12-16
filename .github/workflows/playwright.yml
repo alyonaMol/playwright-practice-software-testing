@@ -37,6 +37,15 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
 
+      - name: Upload Unit Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-results
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
   guest-tests:
     name: Guest UI Tests
     timeout-minutes: 30
@@ -68,4 +77,13 @@ jobs:
           name: guest-ui-report
           path: playwright-report/
           retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Upload Guest UI Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guest-ui-test-results
+          path: test-results/
+          retention-days: 7
           if-no-files-found: ignore
